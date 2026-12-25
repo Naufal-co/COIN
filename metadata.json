@@ -1,0 +1,6 @@
+{
+  "name": "Kelola Dana",
+  "description": "Antarmuka manajemen keuangan pribadi dengan kartu pos dana bergaya pop-out, ringkasan arus kas, riwayat transaksi, dan jadwal tagihan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

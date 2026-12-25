@@ -1,0 +1,209 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Barlow Condensed", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-coinku-crimson: #DC2626;
+  --color-coinku-scarlet: #FF2E43;
+  --color-coinku-gold: #FACC15;
+  --color-coinku-ivory: #F8FAFC;
+  --color-coinku-obsidian: #111318;
+  --color-coinku-wine: #181B22;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    outline-color: #FACC15;
+  }
+}
+
+/* Crisp light canvas with punchy crimson/gold graphic streaks */
+.coinku-canvas {
+  background-color: #f3f4f7;
+  background-image:
+    linear-gradient(124deg, transparent 0%, transparent 45%, rgba(220, 38, 38, 0.065) 45%, rgba(220, 38, 38, 0.065) 46.2%, transparent 46.2%),
+    linear-gradient(124deg, transparent 0%, transparent 71%, rgba(250, 204, 21, 0.12) 71%, rgba(250, 204, 21, 0.12) 72.1%, transparent 72.1%),
+    radial-gradient(640px circle at 10% 0%, rgba(220, 38, 38, 0.12), transparent 54%),
+    radial-gradient(520px circle at 92% 10%, rgba(250, 204, 21, 0.14), transparent 52%);
+  background-attachment: fixed;
+}
+
+/* Vibrant hero crimson poster canvas — high contrast against neutral obsidian panels */
+.dark .coinku-canvas {
+  background-color: #6e0a12;
+  background-image:
+    linear-gradient(118deg, transparent 0%, transparent 18%, rgba(255, 255, 255, 0.055) 18%, rgba(255, 255, 255, 0.055) 18.35%, transparent 18.35%),
+    linear-gradient(118deg, transparent 0%, transparent 52%, rgba(17, 19, 24, 0.34) 52%, rgba(17, 19, 24, 0.34) 59%, transparent 59%),
+    linear-gradient(118deg, transparent 0%, transparent 78%, rgba(250, 204, 21, 0.11) 78%, rgba(250, 204, 21, 0.11) 78.4%, transparent 78.4%),
+    radial-gradient(900px circle at 50% 8%, rgba(235, 32, 48, 0.78), transparent 60%),
+    radial-gradient(620px circle at 8% 82%, rgba(17, 19, 24, 0.72), transparent 62%),
+    radial-gradient(640px circle at 92% 86%, rgba(17, 24, 39, 0.75), transparent 60%),
+    linear-gradient(180deg, #b81422 0%, #860d18 48%, #2c070b 100%);
+  background-attachment: fixed;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.015em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3D interactive tilt stage */
+.tilt-stage {
+  perspective: 950px;
+}
+
+.pos-card-3d {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.pos-layer-text {
+  transform: translateZ(26px);
+  transform-style: preserve-3d;
+}
+
+.pos-layer-char {
+  transform: translateZ(52px);
+  will-change: transform;
+  transform-origin: bottom center;
+}
+
+@keyframes charFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.char-float {
+  animation: charFloat 3.6s ease-in-out infinite;
+}
+
+@keyframes touchRipple {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.52;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(3.2);
+    opacity: 0;
+  }
+}
+
+.animate-touch-ripple {
+  animation: touchRipple 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes charPop {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  30% {
+    transform: scale(1.09) rotate(-3deg);
+  }
+  65% {
+    transform: scale(1.04) rotate(2deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.animate-char-pop {
+  animation: charPop 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.logo-spring {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.logo-spring:hover {
+  transform: rotate(-1.5deg) scale(1.03);
+}
+.logo-spring:active {
+  transform: rotate(0deg) scale(0.97);
+}
+
+.metric-tactile {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.metric-tactile:hover {
+  transform: translateY(-3px);
+}
+
+@keyframes drawerIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0.7;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes modalIn {
+  from {
+    transform: translateY(14px) scale(0.98);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-drawer-in {
+  animation: drawerIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-modal-in {
+  animation: modalIn 190ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 180ms ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .char-float,
+  .animate-touch-ripple,
+  .animate-char-pop,
+  .animate-drawer-in,
+  .animate-modal-in,
+  .animate-fade-in,
+  .pos-card-3d,
+  .logo-spring,
+  .metric-tactile {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
